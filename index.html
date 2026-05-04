@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aesthetics of Society | Cultural Musings — Naredla Rama Chandra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --deep-gold: #8B6914;
+  --crimson: #7B1F2E;
+  --ivory: #F5F0E8;
+  --parchment: #EDE3D0;
+  --dark: #0D0A05;
+  --charcoal: #1A1410;
+  --text: #2C1F0A;
+  --muted: #6B5A3E;
+  --border: rgba(201,168,76,0.3);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'EB Garamond', serif;
+  background: var(--dark);
+  color: var(--ivory);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ─── ORNAMENTAL DIVIDER ─── */
+.ornament {
+  text-align: center;
+  color: var(--gold);
+  font-size: 1.4rem;
+  letter-spacing: 0.5rem;
+  margin: 2rem 0;
+  opacity: 0.7;
+}
+.ornament::before { content: '— '; }
+.ornament::after  { content: ' —'; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(13,10,5,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.nav-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.15rem;
+  color: var(--gold);
+  text-decoration: none;
+}
+.nav-links {
+  display: flex; gap: 1.8rem; list-style: none;
+}
+.nav-links a {
+  color: var(--ivory);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+  font-family: 'Cinzel', serif;
+  opacity: 0.8;
+  transition: color 0.3s, opacity 0.3s;
+}
+.nav-links a:hover { color: var(--gold); opacity: 1; }
+.nav-cta {
+  background: var(--gold);
+  color: var(--dark) !important;
+  padding: 0.4rem 1.1rem;
+  border-radius: 2px;
+  opacity: 1 !important;
+}
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, #1a100555 0%, var(--dark) 70%);
+}
+.hero-mandala {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 80vmin; height: 80vmin;
+  opacity: 0.07;
+  animation: slowSpin 120s linear infinite;
+}
+@keyframes slowSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+.hero-content { position: relative; z-index: 2; max-width: 860px; padding: 2rem; }
+.hero-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.45rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--ivory);
+  margin-bottom: 0.3rem;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(245,240,232,0.7);
+  margin: 1.4rem 0 2.5rem;
+  max-width: 640px;
+  margin-left: auto; margin-right: auto;
+}
+.hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-gold {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--dark);
+  padding: 0.75rem 2rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.15rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+.btn-gold:hover { background: #e0b85a; transform: translateY(-2px); }
+.btn-outline {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 0.75rem 2rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.15rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, transform 0.2s;
+  background: transparent;
+}
+.btn-outline:hover { background: var(--gold); color: var(--dark); transform: translateY(-2px); }
+.scroll-indicator {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.3rem;
+  color: rgba(201,168,76,0.6); text-transform: uppercase;
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+/* ─── SECTION GENERIC ─── */
+section { padding: 5rem 2rem; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.45rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.section-lead {
+  font-size: 1.15rem;
+  color: rgba(245,240,232,0.75);
+  max-width: 720px;
+  margin-bottom: 3rem;
+  font-style: italic;
+}
+
+/* ─── ABOUT / MISSION ─── */
+#mission { background: var(--charcoal); }
+.mission-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+.mission-quote {
+  border-left: 3px solid var(--gold);
+  padding: 1.5rem 2rem;
+  background: rgba(201,168,76,0.06);
+  border-radius: 0 4px 4px 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--ivory);
+  margin-top: 2rem;
+}
+.mission-quote cite {
+  display: block;
+  margin-top: 1rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.2rem;
+  color: var(--gold);
+  font-style: normal;
+}
+.stats-row {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem;
+  margin-top: 3rem;
+}
+.stat-box {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  border: 1px solid var(--border);
+  background: rgba(201,168,76,0.04);
+}
+.stat-num {
+  font-family: 'Cinzel', serif;
+  font-size: 2.2rem;
+  color: var(--gold);
+  display: block;
+}
+.stat-label {
+  font-size: 0.78rem;
+  color: rgba(245,240,232,0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+  margin-top: 0.3rem;
+}
+
+/* ─── ROADMAP / SITE MAP ─── */
+#roadmap { background: var(--dark); }
+.roadmap-intro {
+  font-size: 1.05rem;
+  color: rgba(245,240,232,0.75);
+  max-width: 840px;
+  margin-bottom: 3rem;
+}
+.cluster-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.35rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.6rem;
+  margin: 2.5rem 0 1.5rem;
+}
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.2rem;
+}
+.domain-card {
+  border: 1px solid var(--border);
+  background: rgba(201,168,76,0.03);
+  padding: 1.4rem 1.6rem;
+  transition: border-color 0.3s, background 0.3s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.domain-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 3px; height: 0;
+  background: var(--gold);
+  transition: height 0.3s;
+}
+.domain-card:hover { border-color: var(--gold); background: rgba(201,168,76,0.07); transform: translateY(-3px); }
+.domain-card:hover::before { height: 100%; }
+.domain-card a { text-decoration: none; }
+.domain-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  color: var(--gold);
+  letter-spacing: 0.05rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.domain-desc {
+  font-size: 0.9rem;
+  color: rgba(245,240,232,0.7);
+  line-height: 1.5;
+}
+.domain-tags {
+  margin-top: 0.8rem;
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+}
+.tag {
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.08rem;
+  border: 1px solid rgba(201,168,76,0.4);
+  color: rgba(201,168,76,0.8);
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+}
+
+/* ─── SOURCES ─── */
+#sources { background: var(--charcoal); }
+.sources-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+.source-group-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.3rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+}
+.source-list { list-style: none; }
+.source-list li {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+  font-size: 0.88rem;
+  color: rgba(245,240,232,0.7);
+  display: flex; align-items: flex-start; gap: 0.5rem;
+}
+.source-list li::before { content: '◈'; color: var(--gold); font-size: 0.6rem; margin-top: 0.3rem; flex-shrink: 0; }
+.source-list a {
+  color: rgba(245,240,232,0.7);
+  text-decoration: none;
+  transition: color 0.2s;
+  word-break: break-all;
+}
+.source-list a:hover { color: var(--gold); }
+
+/* ─── AUDIENCE SECTIONS ─── */
+#audience { background: var(--dark); }
+.audience-tabs {
+  display: flex; gap: 0;
+  border: 1px solid var(--border);
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+.aud-tab {
+  flex: 1; min-width: 140px;
+  padding: 0.9rem 1.2rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.12rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: transparent;
+  color: rgba(245,240,232,0.55);
+  border: none;
+  border-right: 1px solid var(--border);
+  transition: background 0.3s, color 0.3s;
+}
+.aud-tab:last-child { border-right: none; }
+.aud-tab.active { background: var(--gold); color: var(--dark); }
+.aud-tab:hover:not(.active) { background: rgba(201,168,76,0.12); color: var(--ivory); }
+.aud-panel { display: none; }
+.aud-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+.aud-text h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  font-weight: 300;
+  margin-bottom: 1rem;
+  color: var(--gold);
+}
+.aud-text p { font-size: 1rem; color: rgba(245,240,232,0.8); line-height: 1.8; margin-bottom: 1rem; }
+.aud-features { list-style: none; margin-top: 1rem; }
+.aud-features li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+  color: rgba(245,240,232,0.75);
+  display: flex; gap: 0.7rem; align-items: flex-start;
+}
+.aud-features li::before { content: '✦'; color: var(--gold); font-size: 0.65rem; margin-top: 0.35rem; flex-shrink: 0; }
+.raga-box {
+  border: 1px solid var(--gold);
+  padding: 1.8rem;
+  background: rgba(201,168,76,0.05);
+}
+.raga-box h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.2rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.raga-box p { font-size: 0.92rem; color: rgba(245,240,232,0.75); line-height: 1.7; margin-bottom: 0.9rem; }
+
+/* ─── RAGA CREATION ─── */
+#raga { background: var(--charcoal); }
+.raga-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.4rem;
+  margin-top: 2rem;
+}
+.raga-card {
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  background: rgba(201,168,76,0.03);
+  transition: border-color 0.3s, transform 0.2s;
+}
+.raga-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+.raga-card-icon { font-size: 1.8rem; margin-bottom: 0.7rem; }
+.raga-card h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.1rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+.raga-card p { font-size: 0.88rem; color: rgba(245,240,232,0.7); line-height: 1.6; }
+
+/* ─── CONTACT / ENQUIRY ─── */
+#contact { background: var(--dark); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+}
+.contact-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  margin-bottom: 1rem;
+  color: var(--ivory);
+}
+.contact-info p { font-size: 1rem; color: rgba(245,240,232,0.7); line-height: 1.8; margin-bottom: 1.5rem; }
+.contact-detail {
+  display: flex; align-items: center; gap: 0.8rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+  color: rgba(245,240,232,0.8);
+}
+.contact-detail .icon { color: var(--gold); font-size: 1.1rem; }
+.contact-detail a { color: inherit; text-decoration: none; }
+.contact-detail a:hover { color: var(--gold); }
+
+/* Enquiry Form */
+.enquiry-form { display: flex; flex-direction: column; gap: 1.1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-group label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.2rem;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.form-group input, .form-group select, .form-group textarea {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--ivory);
+  padding: 0.75rem 1rem;
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s, background 0.3s;
+  border-radius: 2px;
+  width: 100%;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.06);
+}
+.form-group select option { background: var(--charcoal); }
+.form-group textarea { resize: vertical; min-height: 110px; }
+.form-submit {
+  background: var(--gold);
+  color: var(--dark);
+  border: none;
+  padding: 0.9rem 2.5rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.2rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  align-self: flex-start;
+  border-radius: 2px;
+}
+.form-submit:hover { background: #e0b85a; transform: translateY(-2px); }
+.form-success {
+  display: none;
+  padding: 1rem 1.5rem;
+  background: rgba(201,168,76,0.12);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.1rem;
+  border-radius: 2px;
+}
+.jotform-section {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.jotform-section h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.25rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.jotform-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* ─── CHATBOT ─── */
+#chatbot-fab {
+  position: fixed; bottom: 2rem; right: 2rem;
+  z-index: 999;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 1rem;
+}
+.chatbot-bubble {
+  width: 60px; height: 60px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(201,168,76,0.5);
+  font-size: 1.5rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.chatbot-bubble:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(201,168,76,0.7); }
+.chatbot-tooltip {
+  background: var(--charcoal);
+  border: 1px solid var(--gold);
+  color: var(--ivory);
+  padding: 0.5rem 1rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.1rem;
+  border-radius: 3px;
+  white-space: nowrap;
+  opacity: 0; transition: opacity 0.3s;
+  pointer-events: none;
+}
+#chatbot-fab:hover .chatbot-tooltip { opacity: 1; }
+.chatbot-panel {
+  display: none;
+  position: fixed; bottom: 100px; right: 2rem;
+  width: 380px; z-index: 998;
+  background: var(--charcoal);
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.7);
+  animation: slideUp 0.3s ease;
+}
+@keyframes slideUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+.chatbot-panel.open { display: block; }
+.chatbot-header {
+  background: var(--gold);
+  padding: 0.9rem 1.2rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.chatbot-header h5 {
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.15rem;
+  color: var(--dark);
+  text-transform: uppercase;
+}
+.chatbot-close { cursor: pointer; font-size: 1.1rem; color: var(--dark); background: none; border: none; }
+.chatbot-body { padding: 1.2rem; }
+.chatbot-msg {
+  background: rgba(201,168,76,0.08);
+  border-left: 3px solid var(--gold);
+  padding: 0.9rem 1rem;
+  font-size: 0.88rem;
+  color: rgba(245,240,232,0.85);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  border-radius: 0 4px 4px 0;
+}
+.chatbot-iframe {
+  width: 100%; border: none;
+  min-height: 260px;
+  background: transparent;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--charcoal);
+  border-top: 1px solid var(--border);
+  padding: 4rem 2rem 2rem;
+}
+.footer-inner { max-width: 1100px; margin: 0 auto; }
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand .brand-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  letter-spacing: 0.2rem;
+  margin-bottom: 0.5rem;
+}
+.footer-brand p {
+  font-size: 0.88rem;
+  color: rgba(245,240,232,0.55);
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
+}
+.footer-col h6 {
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.25rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 0.5rem; }
+.footer-col ul li a {
+  color: rgba(245,240,232,0.55);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.2s;
+}
+.footer-col ul li a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.78rem;
+  color: rgba(245,240,232,0.35);
+}
+
+/* ─── UTILS ─── */
+.gold { color: var(--gold); }
+.hidden { display: none; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .mission-grid, .sources-cols, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+  .aud-panel.active { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: repeat(2,1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+  .chatbot-panel { width: calc(100vw - 2rem); right: 1rem; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════ -->
+<nav>
+  <a class="nav-logo" href="#hero">Cultural Musings</a>
+  <ul class="nav-links">
+    <li><a href="#roadmap">Domains</a></li>
+    <li><a href="#audience">Explore</a></li>
+    <li><a href="#raga">Raga Science</a></li>
+    <li><a href="#sources">References</a></li>
+    <li><a href="#contact" class="nav-cta">Enquire</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section id="hero">
+  <!-- SVG mandala background -->
+  <svg class="hero-mandala" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="250" cy="250" r="240" stroke="#C9A84C" stroke-width="0.5"/>
+    <circle cx="250" cy="250" r="200" stroke="#C9A84C" stroke-width="0.5"/>
+    <circle cx="250" cy="250" r="160" stroke="#C9A84C" stroke-width="0.5"/>
+    <circle cx="250" cy="250" r="120" stroke="#C9A84C" stroke-width="0.5"/>
+    <circle cx="250" cy="250" r="80"  stroke="#C9A84C" stroke-width="0.5"/>
+    <circle cx="250" cy="250" r="40"  stroke="#C9A84C" stroke-width="0.5"/>
+    <line x1="10"  y1="250" x2="490" y2="250" stroke="#C9A84C" stroke-width="0.4"/>
+    <line x1="250" y1="10"  x2="250" y2="490" stroke="#C9A84C" stroke-width="0.4"/>
+    <line x1="80"  y1="80"  x2="420" y2="420" stroke="#C9A84C" stroke-width="0.4"/>
+    <line x1="420" y1="80"  x2="80"  y2="420" stroke="#C9A84C" stroke-width="0.4"/>
+    <polygon points="250,30 470,370 30,370" stroke="#C9A84C" stroke-width="0.5" fill="none"/>
+    <polygon points="250,470 30,130 470,130" stroke="#C9A84C" stroke-width="0.5" fill="none"/>
+    <polygon points="250,10 490,250 250,490 10,250" stroke="#C9A84C" stroke-width="0.4" fill="none"/>
+    <polygon points="250,60 440,250 250,440 60,250" stroke="#C9A84C" stroke-width="0.4" fill="none"/>
+    <circle cx="250" cy="250" r="8" fill="#C9A84C" opacity="0.5"/>
+    <circle cx="250" cy="50"  r="4" fill="#C9A84C" opacity="0.4"/>
+    <circle cx="250" cy="450" r="4" fill="#C9A84C" opacity="0.4"/>
+    <circle cx="50"  cy="250" r="4" fill="#C9A84C" opacity="0.4"/>
+    <circle cx="450" cy="250" r="4" fill="#C9A84C" opacity="0.4"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-label">Naredla Rama Chandra · Independent Researcher & Author</div>
+    <h1 class="hero-title">Aesthetics<br>of <em>Society</em></h1>
+    <p class="hero-subtitle">Bridging Ancient Indian Knowledge Systems with Modern Neuroscience, Bio-Acoustics, Quantum Biology &amp; Consciousness Science</p>
+    <div class="hero-btns">
+      <a class="btn-gold" href="#roadmap">Explore All Domains</a>
+      <a class="btn-outline" href="#contact">Collaborate / Enquire</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    Discover
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     MISSION / AUTHOR
+══════════════════════════════════════ -->
+<section id="mission">
+  <div class="section-inner">
+    <div class="mission-grid">
+      <div>
+        <div class="section-label">Vision & Purpose</div>
+        <h2 class="section-title">A Life Dedicated to<br><em>Ancient Science</em></h2>
+        <p style="color:rgba(245,240,232,0.78);font-size:1.05rem;line-height:1.9;margin-bottom:1.2rem;">
+          Naredla Rama Chandra is an independent researcher, author, and cultural philosopher whose singular mission — pursued across fifteen-plus years of unbroken inquiry — is to demonstrate that India's ancient knowledge systems are not philosophical relics, but precise scientific frameworks encoding truths about the human body, consciousness, and cosmos that modern science is only now beginning to confirm.
+        </p>
+        <p style="color:rgba(245,240,232,0.65);font-size:0.97rem;line-height:1.85;">
+          Born into a cultural milieu steeped in classical arts and Vedic learning, his research journey began at the feet of living masters — dancers, musicians, Ayurvedic physicians, and Vedic scholars carrying unbroken oral transmissions reaching back millennia. The result is a 13-domain research archive spanning neuroscience, bio-acoustics, sacred geometry, astrophysics, Vedic linguistics, and classical arts.
+        </p>
+        <div class="mission-quote">
+          "To establish the Master Consciousness Protocol — a unified framework for natural healing and the liberation of human potential through the integration of ancient Vedic science and contemporary research."
+          <cite>— Naredla Rama Chandra</cite>
+        </div>
+      </div>
+      <div>
+        <div class="stats-row">
+          <div class="stat-box"><span class="stat-num">8+</span><div class="stat-label">Major Works</div></div>
+          <div class="stat-box"><span class="stat-num">15+</span><div class="stat-label">Years Research</div></div>
+          <div class="stat-box"><span class="stat-num">13+</span><div class="stat-label">Research Domains</div></div>
+          <div class="stat-box"><span class="stat-num">108</span><div class="stat-label">Karanas Decoded</div></div>
+        </div>
+        <div style="margin-top:2rem;padding:1.5rem;border:1px solid var(--border);background:rgba(201,168,76,0.04);">
+          <div class="section-label" style="margin-bottom:1rem;">Core Ideological Pillars</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.7rem;">
+            <li style="display:flex;gap:0.7rem;font-size:0.92rem;color:rgba(245,240,232,0.75);"><span style="color:var(--gold);">I.</span> Ancient Science is Not Mythology — it is empirical inquiry</li>
+            <li style="display:flex;gap:0.7rem;font-size:0.92rem;color:rgba(245,240,232,0.75);"><span style="color:var(--gold);">II.</span> The Karana is a complete cosmological statement</li>
+            <li style="display:flex;gap:0.7rem;font-size:0.92rem;color:rgba(245,240,232,0.75);"><span style="color:var(--gold);">III.</span> The body is a bio-cosmic interface calibrated to universal frequencies</li>
+            <li style="display:flex;gap:0.7rem;font-size:0.92rem;color:rgba(245,240,232,0.75);"><span style="color:var(--gold);">IV.</span> Consciousness precedes matter — Vedanta's answer to the Hard Problem</li>
+            <li style="display:flex;gap:0.7rem;font-size:0.92rem;color:rgba(245,240,232,0.75);"><span style="color:var(--gold);">V.</span> Integration of wisdom traditions is humanity's evolutionary imperative</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ROADMAP — ALL DOMAINS
+══════════════════════════════════════ -->
+<section id="roadmap">
+  <div class="section-inner">
+    <div class="section-label">Complete Site Architecture</div>
+    <h2 class="section-title">Domain <em>Roadmap</em></h2>
+    <p class="roadmap-intro">
+      Culturalmusings.com is organized into 13+ research subdomains, each a self-contained pillar of the greater synthesis. Below is the complete architecture — where each domain lives, what it covers, and how it cross-references the whole.
+    </p>
+
+    <!-- CLUSTER 1: NADA BRAHMAN -->
+    <div class="cluster-title">🔊 Cluster I — Nada Brahman · Sound as Substrate</div>
+    <div class="domain-grid">
+      <div class="domain-card">
+        <a href="https://nadabrahman.culturalmusings.com" target="_blank">
+          <span class="domain-name">Nada Brahman — Core</span>
+          <div class="domain-desc">The foundational treatise on Vedic acoustic cosmology. Sound (Nada) as the primordial substrate of reality; Anahata Nada, Ahata Nada, and their quantum-physical correlates.</div>
+          <div class="domain-tags"><span class="tag">Acoustics</span><span class="tag">Vedanta</span><span class="tag">Quantum Sound</span></div>
+        </a>
+      </div>
+      <div class="domain-card">
+        <a href="https://nadabrahmansktadv1.culturalmusings.com" target="_blank">
+          <span class="domain-name">Nada Brahman Skt Adv I–III</span>
+          <div class="domain-desc">Advanced Sanskrit explorations of Nada Brahman across three volumes — deep dives into Sama Veda acoustic theory, Gandharva Veda, and Shruti mathematics with original Sanskrit sources.</div>
+          <div class="domain-tags"><span class="tag">Sanskrit</span><span class="tag">Sama Veda</span><span class="tag">Shrutis</span></div>
+        </a>
+      </div>
+      <div class="domain-card">
+        <a href="https://nadaneerajanam.culturalmusings.com" target="_blank">
+          <span class="domain-name">Nada Neerajanam — Adv I–IV</span>
+          <div class="domain-desc">Five-volume advanced series on Nada as cosmic worship (Neerajanam). Cross-maps acoustic frequencies to Devata archetypes, Chakra resonances, and therapeutic applications.</div>
+          <div class="domain-tags"><span class="tag">Therapy</span><span class="tag">Chakra</span><span class="tag">Raga</span></div>
+        </a>
+      </div>
+      <div class="domain-card">
+        <a href="https://music.cultualmusings.com" target="_blank">
+          <span class="domain-name">Music · Raga Science Hub</span>
+          <div class="domain-desc">Central repository for Raga pharmacopoeia, Melakarta system, 72 parent Ragas, Hindustani & Carnatic comparative analysis, and Raga-Nakshatra-Karana tri-axis mapping.</div>
+          <div class="domain-tags"><span class="tag">Melakarta</span><span class="tag">Hindustani</span><span class="tag">Carnatic</span><span class="tag">Therapy</span></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- CLUSTER 2: NATYA SHASTRA -->
+    <div class="cluster-title">🎭 Cluster II — Natya Shastra · Classical Arts Science</div>
+    <div class="domain-grid">
+      <div class="domain-card">
+        <a href="https://natyashastra.cultualmusings.com" target="_blank">
+          <span class="domain-name">Natya Shastra — Main Domain</span>
+          <div class="domain-desc">Bharata Muni's 6,000-verse unified theory decoded through AI, neuroscience, and bio-acoustics. The Rasas, Bhavas, Abhinaya science, and the 108 Karanas within the complete text.</div>
+          <div class="domain-tags"><span class="tag">Bharata Muni</span><span class="tag">108 Karanas</span><span class="tag">Neuroscience</span></div>
+        </a>
+      </div>
+      <div class="domain-card">
+        <a href="https://natyashastraclassica-ldance.culturalmusings.com" target="_blank">
+          <span class="domain-name">Natya Shastra Classical Dance</span>
+          <div class="domain-desc">Karanas 55–81 decoded through kinematic geometry and Bhava science. Cross-domain matrices linking each Karana to its Nakshatra, Raga, planetary geometry, Siddha, and modern scientific domain.</div>
+          <div class="domain-tags"><span class="tag">Kinematic</span><span class="tag">Bhava</span><span class="tag">Karanas 55–81</span></div>
+        </a>
+      </div>
+      <div class="domain-card">
+        <a href="https://nadamudrabackend.cultualmusings.com" target="_blank">
+          <span class="domain-name">Nada Mudra Backend</span>
+          <div class="domain-desc">The integrated technical backend mapping Mudras, Hasta gestures, and Nada frequencies into a unified database — the computational spine of the entire cultural research architecture.</div>
+          <div class="domain-tags"><span class="tag">Mudra</span><span class="tag">Hasta</span><span class="tag">Database</span></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- CLUSTER 3: 108 KARANAS -->
+    <div class="cluster-title">⚛️ Cluster III — 108 Karanas Research Archive</div>
+    <div class="domain-grid">
+      <div class="domain-card">
+        <a href="https://karanasrootmap.culturalmusings.com" target="_blank">
+          <span class="domain-name">Karanas Root Map</span>
+          <div class="domain-desc">Master architectural blueprint of the entire Karanas project: 4 Vedic quarters × 27 Nakshatras = 108 domain architecture. The navigational skeleton of the complete research system.</div>
+          <div class="domain-tags"><span class="tag">Architecture</span><span class="tag">27 Nakshatras</span><span class="tag">4 Vedas</span></div>
+        </a>
+      </div>
+      <div class="domain-card">
+        <a href="https://unifiedtheory.culturalmusings.com" target="_blank">
+          <span class="domain-name">Unified Theory</span>
+          <div class="domain-desc">21 unsolved problems of modern science — Quantum Gravity, Hard Problem of Consciousness, Dark Matter, P vs NP — each confronted with structural Karanic and Vedic frameworks as proposed solutions.</div>
+          <div class="domain-tags"><span class="tag">Quantum Gravity</span><span class="tag">Dark Matter</span><span class="tag">Consciousness</span></div>
+        </a>
+      </div>
+      <div class="domain-card">
+        <a href="https://vedicmathematicsgeometry.culturalmusings.com" target="_blank">
+          <span class="domain-name">Vedic Mathematics & Geometry</span>
+          <div class="domain-desc">Karanas 82–108 decoded through Pingala's binary mathematics, Meru Prastara, Sulba Sutras, Lie groups, fractal geometry, and string compactification mathematics.</div>
+          <div class="domain-tags"><span class="tag">Sulba Sutras</span><span class="tag">Pingala</span><span class="tag">Topology</span><span class="tag">Karanas 82–108</span></div>
+        </a>
+      </div>
+      <div class="domain-card">
+        <a href="https://karanassacredsynthesis.culturalmusings.com" target="_blank">
+          <span class="domain-name">Karanas Sacred Synthesis</span>
+          <div class="domain-desc">All 108 Karanas mapped against the Sri Chakra, Devi Khadgamala, Lalitha Sahasranama, and the sacred geometry of Chidambaram Nataraja — the complete Vedic cosmological synthesis.</div>
+          <div class="domain-tags"><span class="tag">Sri Chakra</span><span class="tag">Khadgamala</span><span class="tag">Chidambaram</span></div>
+        </a>
+      </div>
+      <div class="domain-card">
+        <a href="https://completecelestialsynthesis.culturalmusings.com" target="_blank">
+          <span class="domain-name">Complete Celestial Synthesis</span>
+          <div class="domain-desc">The apex work: all 108 Karanas mapped across 4 Vedas, 27 Nakshatras, 22 Shrutis, 72 Melakarthas, and the complete framework of classical music and astrophysics in one integrated system.</div>
+          <div class="domain-tags"><span class="tag">Astrophysics</span><span class="tag">All 108</span><span class="tag">72 Melakarthas</span><span class="tag">27 Nakshatras</span></div>
+        </a>
+      </div>
+      <div class="domain-card">
+        <a href="https://constillations.cultualmusings.com" target="_blank">
+          <span class="domain-name">Constellations — Nakshatra Science</span>
+          <div class="domain-desc">Dedicated domain for the 27 Nakshatras: their acoustic signatures, Raga correspondences, healing applications, Jyotisha frameworks, and integration into the 108 Karanas matrix.</div>
+          <div class="domain-tags"><span class="tag">27 Nakshatras</span><span class="tag">Jyotisha</span><span class="tag">Acoustic</span></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- CLUSTER 4: HEALING & CONSCIOUSNESS -->
+    <div class="cluster-title">⚕️ Cluster IV — Healing, Consciousness & Bio-Science</div>
+    <div class="domain-grid">
+      <div class="domain-card">
+        <a href="https://masterconsciousprotocol.culturalmusings.com" target="_blank">
+          <span class="domain-name">Master Consciousness Protocol (MCP)</span>
+          <div class="domain-desc">The culminating 5-phase clinical framework integrating Pranayama, Nada therapy, Mudra science, Karana movement, and Rasa-based psychotherapy. The applied synthesis of the entire archive.</div>
+          <div class="domain-tags"><span class="tag">Clinical</span><span class="tag">Integrative</span><span class="tag">5-Phase</span><span class="tag">Healing</span></div>
+        </a>
+      </div>
+      <div class="domain-card">
+        <a href="https://nada-chikitsa.culturalmusings.com" target="_blank">
+          <span class="domain-name">Nada Chikitsa</span>
+          <div class="domain-desc">Sound as medicine — the complete Raga pharmacopoeia with measurable neurological and physiological effects. Clinical protocols, acoustic prescriptions by Raga, and evidence-based outcome frameworks.</div>
+          <div class="domain-tags"><span class="tag">Raga Therapy</span><span class="tag">Neurology</span><span class="tag">Clinical</span></div>
+        </a>
+      </div>
+      <div class="domain-card">
+        <a href="https://bioresonancemusings.culturalmusings.com" target="_blank">
+          <span class="domain-name">Bio Resonance Musings</span>
+          <div class="domain-desc">Prana fields, cellular resonance, and Vedic bio-physics: where ancient Prana theory meets modern quantum biology, bio-field research, and evidence-based healing applications.</div>
+          <div class="domain-tags"><span class="tag">Quantum Biology</span><span class="tag">Prana</span><span class="tag">Bio-field</span></div>
+        </a>
+      </div>
+      <div class="domain-card">
+        <a href="https://spandanashodha.culturalmusings.com" target="_blank">
+          <span class="domain-name">Spandana Shodha</span>
+          <div class="domain-desc">Vibrational inquiry into the pulse of cosmic intelligence from Kashmir Shaivism. Spanda theory, Trika philosophy, and the research methodologies bridging tantric practice and modern physics.</div>
+          <div class="domain-tags"><span class="tag">Kashmir Shaivism</span><span class="tag">Spanda</span><span class="tag">Vibration</span></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- CLUSTER 5: PHILOSOPHY & ASTROLOGY -->
+    <div class="cluster-title">🔱 Cluster V — Vedic Philosophy, Astrology & Sacred Texts</div>
+    <div class="domain-grid">
+      <div class="domain-card">
+        <a href="https://spiritualphilosophical.culturalmusings.com" target="_blank">
+          <span class="domain-name">Spiritual Philosophical</span>
+          <div class="domain-desc">Vedanta, non-duality, Advaita, Tat Tvam Asi, the philosophy of mind and consciousness — placed in dialogue with quantum non-locality, cognitive science, and modern philosophy of mind.</div>
+          <div class="domain-tags"><span class="tag">Advaita</span><span class="tag">Vedanta</span><span class="tag">Consciousness</span></div>
+        </a>
+      </div>
+      <div class="domain-card">
+        <a href="https://astrologyjyothisha.culturalmusings.com" target="_blank">
+          <span class="domain-name">Astrology & Jyotisha</span>
+          <div class="domain-desc">Vedic astrology as a precision astronomical and psychological science — Jyotisha frameworks decoded for planetary resonance, Nakshatra psychology, and their role in the Karana mapping matrix.</div>
+          <div class="domain-tags"><span class="tag">Jyotisha</span><span class="tag">Planetary</span><span class="tag">Nakshatra</span></div>
+        </a>
+      </div>
+      <div class="domain-card">
+        <a href="https://dvitiyapada.culturalmusings.com" target="_blank">
+          <span class="domain-name">Dvitiya Pada</span>
+          <div class="domain-desc">The second-pada research domain exploring the intermediary zones of Vedic cosmology — the liminal spaces between Vedic quarters where synthesis and cross-domain insight emerges.</div>
+          <div class="domain-tags"><span class="tag">Vedic Quarters</span><span class="tag">Cosmology</span><span class="tag">Synthesis</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     AUDIENCE SECTIONS
+══════════════════════════════════════ -->
+<section id="audience">
+  <div class="section-inner">
+    <div class="section-label">Who Is This For?</div>
+    <h2 class="section-title">Exploring Cultural Musings<br><em>by Your Path</em></h2>
+    <p class="section-lead">Whether you are a curious learner, a practitioner of the arts, a researcher, or a healer — there is a precise entry point designed for your journey.</p>
+
+    <div class="audience-tabs">
+      <button class="aud-tab active" onclick="showTab('students')">Students & Learners</button>
+      <button class="aud-tab" onclick="showTab('practitioners')">Arts Practitioners</button>
+      <button class="aud-tab" onclick="showTab('researchers')">Researchers</button>
+      <button class="aud-tab" onclick="showTab('healers')">Therapists & Yogis</button>
+    </div>
+
+    <!-- Students -->
+    <div class="aud-panel active" id="panel-students">
+      <div class="aud-text">
+        <h3>Students & Curious Learners</h3>
+        <p>Whether you are approaching Indian classical arts, Vedic philosophy, or the science of consciousness for the first time, Cultural Musings is structured to welcome you with layered depth — you decide how far down the rabbit hole you go.</p>
+        <p>Each domain begins with a three-part introductory overview before moving into advanced research. The interconnections between music, dance, philosophy, and healing are made explicit and navigable.</p>
+        <ul class="aud-features">
+          <li>Accessible introductions to each of the 13+ domains — no prior Sanskrit or musicology background required</li>
+          <li>Visual cross-reference maps linking concepts across domains (Raga ↔ Nakshatra ↔ Karana ↔ Chakra)</li>
+          <li>Understanding the theoretical basis of Indian Classical Music — Raga grammar, Melakarta, Shruti mathematics</li>
+          <li>Introduction to the Natya Shastra and the 108 Karanas as a holistic science of movement</li>
+          <li>Foundational Vedic philosophy — Advaita Vedanta, Spanda theory, Nada Brahman — explained clearly</li>
+          <li>Curated external references and primary Sanskrit sources for deeper independent study</li>
+        </ul>
+      </div>
+      <div class="raga-box">
+        <h4>Start Your Journey Here</h4>
+        <p><strong style="color:var(--gold);">Step 1:</strong> Begin with <a href="https://nadabrahman.culturalmusings.com" style="color:var(--gold);">Nada Brahman</a> to understand why sound is the foundation of the entire system.</p>
+        <p><strong style="color:var(--gold);">Step 2:</strong> Visit <a href="https://natyashastra.cultualmusings.com" style="color:var(--gold);">Natya Shastra</a> to see how movement, music, and emotion are unified in one ancient framework.</p>
+        <p><strong style="color:var(--gold);">Step 3:</strong> Explore the <a href="https://karanasrootmap.culturalmusings.com" style="color:var(--gold);">Karanas Root Map</a> — the architectural master plan that ties everything together.</p>
+        <p><strong style="color:var(--gold);">Step 4:</strong> Visit <a href="https://music.cultualmusings.com" style="color:var(--gold);">Music · Raga Science Hub</a> to begin understanding the Raga system and its therapeutic dimensions.</p>
+      </div>
+    </div>
+
+    <!-- Practitioners -->
+    <div class="aud-panel" id="panel-practitioners">
+      <div class="aud-text">
+        <h3>Classical Arts Practitioners</h3>
+        <p>If you practice Bharatanatyam, Odissi, Kuchipudi, Carnatic or Hindustani music, Yoga, or any allied classical art — this archive will transform your understanding of what you already do and know intuitively.</p>
+        <p>The research reveals the deep scientific architecture beneath every gesture, every Raga, every rhythmic cycle — providing the "why" behind practices that have been transmitted for millennia.</p>
+        <ul class="aud-features">
+          <li>Complete scientific analysis of all 108 Karanas — the kinematic geometry, neuro-muscular correlates, and cosmic mathematics encoded in each pose</li>
+          <li>Raga grammar decoded: the precise Shruti mathematics and psychoacoustic effects of each parent Melakarta and its derivatives</li>
+          <li>Mudra science: the Nada-Mudra matrix mapping Hasta gestures to acoustic frequencies and physiological effects</li>
+          <li>Abhinaya science — the neuroscience of Bhava, Rasa, and their relationship to mirror neuron research</li>
+          <li>The Raga Pharmacopoeia — understanding why specific Ragas create specific effects in performer and audience alike</li>
+          <li>Tala science and its relationship to bio-rhythms, cardiac rhythms, and neural oscillations</li>
+        </ul>
+      </div>
+      <div class="raga-box">
+        <h4>Practitioner Deep Dives</h4>
+        <p><strong style="color:var(--gold);">For Dancers:</strong> <a href="https://natyashastraclassica-ldance.culturalmusings.com" style="color:var(--gold);">Natya Shastra Classical Dance</a> — Karanas 55–81 with kinematic geometry, cross-domain matrices</p>
+        <p><strong style="color:var(--gold);">For Musicians:</strong> <a href="https://music.cultualmusings.com" style="color:var(--gold);">Music · Raga Science Hub</a> — 72 Melakarthas, 84 Ragas, Shruti mathematics</p>
+        <p><strong style="color:var(--gold);">For Yoga Practitioners:</strong> <a href="https://masterconsciousprotocol.culturalmusings.com" style="color:var(--gold);">Master Consciousness Protocol</a> — Pranayama + Nada + Mudra integrative framework</p>
+        <p><strong style="color:var(--gold);">For all practitioners:</strong> <a href="https://spandanashodha.culturalmusings.com" style="color:var(--gold);">Spandana Shodha</a> — the vibrational intelligence underlying all classical practice</p>
+      </div>
+    </div>
+
+    <!-- Researchers -->
+    <div class="aud-panel" id="panel-researchers">
+      <div class="aud-text">
+        <h3>Researchers & Academics</h3>
+        <p>Cultural Musings constitutes one of the most extensive independent cross-disciplinary research archives at the intersection of Indology, cognitive neuroscience, quantum biology, music theory, and consciousness studies.</p>
+        <p>Every claim is traceable to primary Sanskrit sources, peer-reviewed science, or classical textual tradition. The external reference library spans 40+ authoritative sources from vedicheritage.gov.in to archive.org's Sanskrit collections.</p>
+        <ul class="aud-features">
+          <li>Cross-domain matrices linking each Karana to its Nakshatra, Raga, planetary geometry, and modern scientific domain</li>
+          <li>Primary source bibliography: Narada Purana, Skanda Purana, Lalitha Sahasranama, Rudram-Chamakam, complete Shankaracharya works</li>
+          <li>Confrontation with 21 unsolved scientific problems — quantum gravity, dark matter, hard problem of consciousness</li>
+          <li>Vedic Mathematics research: Sulba Sutras, Pingala's Chandaḥśāstra, Meru Prastara as formal mathematical systems</li>
+          <li>Bio-acoustics and quantum biology research cross-referenced against ancient bio-resonance frameworks</li>
+          <li>Raga creation system — computational and theoretical model for generating new Ragas from Melakarta parent structure</li>
+        </ul>
+      </div>
+      <div class="raga-box">
+        <h4>Research Entry Points</h4>
+        <p><strong style="color:var(--gold);">Unified Theory:</strong> <a href="https://unifiedtheory.culturalmusings.com" style="color:var(--gold);">21 Unsolved Problems × 108 Karanas</a> — the most academically provocative domain</p>
+        <p><strong style="color:var(--gold);">Sacred Mathematics:</strong> <a href="https://vedicmathematicsgeometry.culturalmusings.com" style="color:var(--gold);">Vedic Mathematics & Geometry</a> — Karanas 82–108 through formal mathematics</p>
+        <p><strong style="color:var(--gold);">Complete Mapping:</strong> <a href="https://completecelestialsynthesis.culturalmusings.com" style="color:var(--gold);">Celestial Synthesis</a> — all 108 Karanas × 4 Vedas × 27 Nakshatras × 72 Melakarthas</p>
+        <p><strong style="color:var(--gold);">Source Archive:</strong> Full bibliography in the <a href="#sources" style="color:var(--gold);">References section</a> below with 40+ primary & secondary sources</p>
+      </div>
+    </div>
+
+    <!-- Healers -->
+    <div class="aud-panel" id="panel-healers">
+      <div class="aud-text">
+        <h3>Therapists, Healers & Yogis</h3>
+        <p>For integrative medicine practitioners, sound therapists, yoga teachers, Ayurvedic clinicians, and those exploring holistic healing modalities, Cultural Musings provides a rigorous scientific and philosophical foundation for therapeutic practice.</p>
+        <p>The Master Consciousness Protocol synthesizes the entire research archive into a 5-phase clinical framework deployable in therapeutic settings.</p>
+        <ul class="aud-features">
+          <li>The Raga Pharmacopoeia — 84+ Ragas with documented neurological, hormonal, and physiological effects, time-of-day prescriptions, and clinical use cases</li>
+          <li>Nada Chikitsa clinical protocols — step-by-step therapeutic application of sound with measurable outcome frameworks</li>
+          <li>Bio-resonance healing modalities cross-referenced with modern quantum biology and bio-field research</li>
+          <li>Mudra therapeutics: each Hasta gesture's physiological correlate, meridian connections, and therapeutic applications</li>
+          <li>Pranayama-Nada integration: the breath-sound-consciousness triad as a clinical intervention</li>
+          <li>Rasa-based psychotherapy: the 9 Rasas as a complete system of emotional medicine with modern psychological parallels</li>
+        </ul>
+      </div>
+      <div class="raga-box">
+        <h4>Therapeutic Pathways</h4>
+        <p><strong style="color:var(--gold);">Primary Protocol:</strong> <a href="https://masterconsciousprotocol.culturalmusings.com" style="color:var(--gold);">Master Consciousness Protocol</a> — the complete 5-phase clinical framework</p>
+        <p><strong style="color:var(--gold);">Sound Healing:</strong> <a href="https://nada-chikitsa.culturalmusings.com" style="color:var(--gold);">Nada Chikitsa</a> — Raga pharmacopoeia + clinical protocols</p>
+        <p><strong style="color:var(--gold);">Cellular Resonance:</strong> <a href="https://bioresonancemusings.culturalmusings.com" style="color:var(--gold);">Bio Resonance Musings</a> — Prana fields and quantum biology</p>
+        <p><strong style="color:var(--gold);">Movement Therapy:</strong> <a href="https://natyashastra.cultualmusings.com" style="color:var(--gold);">Natya Shastra</a> — 108 Karanas as a therapeutic movement science</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     RAGA CREATION — SPECIAL SECTION
+══════════════════════════════════════ -->
+<section id="raga">
+  <div class="section-inner">
+    <div class="section-label">The Raga Creation System</div>
+    <h2 class="section-title">Why the <em>Raga Framework</em><br>Is Central to This Research</h2>
+    <p class="section-lead">
+      The Raga creation system is not merely a musicological exercise — it is the intersection of mathematics, consciousness science, therapeutic medicine, and cosmic geometry. Understanding how Ragas are created, classified, and applied is essential to every domain in this archive.
+    </p>
+    <div class="raga-grid">
+      <div class="raga-card">
+        <div class="raga-card-icon">🎵</div>
+        <h4>72 Melakarta Parent System</h4>
+        <p>The Carnatic parent framework: 72 Melakarta Ragas derived from combinatorial mathematics of 12 semitones, each a root from which child Ragas (Janya) are born. Referenced from <a href="https://melakarta.com" target="_blank" style="color:var(--gold);">melakarta.com</a> and cross-mapped to 72 Karanas in the Celestial Synthesis.</p>
+      </div>
+      <div class="raga-card">
+        <div class="raga-card-icon">🎼</div>
+        <h4>84 Ragas — The Pharmacopoeia</h4>
+        <p>The 84 fundamental Ragas mapped to physiological effects, time-of-day prescriptions, seasonal appropriateness, and Nakshatra correspondences. Each Raga is an acoustic prescription with measurable neurological correlates documented in Nada Chikitsa.</p>
+      </div>
+      <div class="raga-card">
+        <div class="raga-card-icon">🧮</div>
+        <h4>Shruti Mathematics</h4>
+        <p>The 22 Shrutis are not equal-temperament approximations — they are precise microtonal intervals derived from natural harmonic series mathematics. Raga creation begins with correct Shruti placement, directly mapped to physiological response frequencies.</p>
+      </div>
+      <div class="raga-card">
+        <div class="raga-card-icon">🌟</div>
+        <h4>Raga–Nakshatra Axis</h4>
+        <p>Each Raga is assigned to one of the 27 Nakshatras in the Celestial Synthesis. This creates a direct acoustic-astrophysical correspondence enabling time-based therapeutic prescriptions aligned to cosmic cycles and personal Janma Nakshatra.</p>
+      </div>
+      <div class="raga-card">
+        <div class="raga-card-icon">🔄</div>
+        <h4>Raga–Karana Matrix</h4>
+        <p>Every Karana in the 108 has an assigned Raga, Nakshatra, Devata, and planetary ruler. This tri-axis matrix (Karana × Raga × Nakshatra) is the mathematical spine of the entire research system, cross-referencing movement, sound, and cosmos.</p>
+      </div>
+      <div class="raga-card">
+        <div class="raga-card-icon">💊</div>
+        <h4>Raga as Medicine</h4>
+        <p>The Nada Chikitsa domain documents clinical applications of specific Ragas for specific conditions — neurological, psychological, endocrine. The mechanism runs through acoustic entrainment, brainwave frequency modulation, and autonomic nervous system regulation.</p>
+      </div>
+      <div class="raga-card">
+        <div class="raga-card-icon">🏗️</div>
+        <h4>Creating New Ragas</h4>
+        <p>The research establishes a systematic framework — rooted in Melakarta combinatorics and Shruti mathematics — for generating new Ragas that preserve therapeutic integrity. Referenced from <a href="https://ragamath.com" target="_blank" style="color:var(--gold);">RagaMath</a>, <a href="https://ragajunglism.org/ragas" target="_blank" style="color:var(--gold);">Raga Junglism</a>, and computational music research.</p>
+      </div>
+      <div class="raga-card">
+        <div class="raga-card-icon">🎯</div>
+        <h4>Hindustani–Carnatic Bridge</h4>
+        <p>The research maps equivalent Ragas across both major classical traditions, identifying the shared mathematical and therapeutic constants that persist across regional variations — demonstrating the unified underlying science of Indian classical music.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:2.5rem;padding:2rem;border:1px solid var(--gold);background:rgba(201,168,76,0.05);">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+        <div>
+          <div class="section-label" style="margin-bottom:0.7rem;">Key External Sources for Raga Research</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;">
+            <li style="font-size:0.88rem;color:rgba(245,240,232,0.7);"><span style="color:var(--gold);">◈</span> <a href="https://melakarta.com" target="_blank" style="color:rgba(245,240,232,0.7);">melakarta.com</a> — Melakarta raga charts & parent system</li>
+            <li style="font-size:0.88rem;color:rgba(245,240,232,0.7);"><span style="color:var(--gold);">◈</span> <a href="https://ragamath.com" target="_blank" style="color:rgba(245,240,232,0.7);">ragamath.com</a> — Computational Raga mathematics</li>
+            <li style="font-size:0.88rem;color:rgba(245,240,232,0.7);"><span style="color:var(--gold);">◈</span> <a href="https://ragajunglism.org/ragas/masterlist" target="_blank" style="color:rgba(245,240,232,0.7);">ragajunglism.org</a> — 1000+ Ragas masterlist</li>
+            <li style="font-size:0.88rem;color:rgba(245,240,232,0.7);"><span style="color:var(--gold);">◈</span> <a href="https://chromatone.center/theory/scales/raga" target="_blank" style="color:rgba(245,240,232,0.7);">chromatone.center</a> — Indian Raga scale theory</li>
+            <li style="font-size:0.88rem;color:rgba(245,240,232,0.7);"><span style="color:var(--gold);">◈</span> <a href="https://web-harmonium.com/harmonium-notes" target="_blank" style="color:rgba(245,240,232,0.7);">web-harmonium.com</a> — Sargam harmonium guide</li>
+            <li style="font-size:0.88rem;color:rgba(245,240,232,0.7);"><span style="color:var(--gold);">◈</span> amitray.com — The 84 Ragas complete guide</li>
+          </ul>
+        </div>
+        <div>
+          <div class="section-label" style="margin-bottom:0.7rem;">Raga Research Domains on This Site</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;">
+            <li style="font-size:0.88rem;color:rgba(245,240,232,0.7);"><span style="color:var(--gold);">◈</span> <a href="https://music.cultualmusings.com" target="_blank" style="color:rgba(245,240,232,0.7);">music.cultualmusings.com</a> — Central Raga hub</li>
+            <li style="font-size:0.88rem;color:rgba(245,240,232,0.7);"><span style="color:var(--gold);">◈</span> <a href="https://nada-chikitsa.culturalmusings.com" target="_blank" style="color:rgba(245,240,232,0.7);">nada-chikitsa.culturalmusings.com</a> — Raga pharmacopoeia</li>
+            <li style="font-size:0.88rem;color:rgba(245,240,232,0.7);"><span style="color:var(--gold);">◈</span> <a href="https://nadaneerajanam.culturalmusings.com" target="_blank" style="color:rgba(245,240,232,0.7);">nadaneerajanam.culturalmusings.com</a> — Nada worship</li>
+            <li style="font-size:0.88rem;color:rgba(245,240,232,0.7);"><span style="color:var(--gold);">◈</span> <a href="https://completecelestialsynthesis.culturalmusings.com" target="_blank" style="color:rgba(245,240,232,0.7);">completecelestialsynthesis.culturalmusings.com</a></li>
+            <li style="font-size:0.88rem;color:rgba(245,240,232,0.7);"><span style="color:var(--gold);">◈</span> <a href="https://nadabrahman.culturalmusings.com" target="_blank" style="color:rgba(245,240,232,0.7);">nadabrahman.culturalmusings.com</a> — Nada as substrate</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     EXTERNAL SOURCES / BIBLIOGRAPHY
+══════════════════════════════════════ -->
+<section id="sources">
+  <div class="section-inner">
+    <div class="section-label">Research Bibliography</div>
+    <h2 class="section-title">Primary <em>Sources & References</em></h2>
+    <p style="font-size:1.05rem;color:rgba(245,240,232,0.7);margin-bottom:2.5rem;">All research across the Cultural Musings archive is grounded in primary Sanskrit texts, authoritative Indological repositories, peer-reviewed science, and classical musicological sources. Below is the complete external reference library.</p>
+    <div class="sources-cols">
+      <div>
+        <div class="source-group-title">Vedic & Sanskrit Repositories</div>
+        <ul class="source-list">
+          <li><a href="https://vedicheritage.gov.in/introduction/" target="_blank">vedicheritage.gov.in — Government of India Vedic Heritage Portal</a></li>
+          <li><a href="https://hindupedia.com/en/Veda" target="_blank">hindupedia.com — Comprehensive Veda reference</a></li>
+          <li><a href="https://sanskritdocuments.org/" target="_blank">sanskritdocuments.org — Sanskrit text digital archive</a></li>
+          <li><a href="https://vedapurana.org/" target="_blank">vedapurana.org — Veda & Purana texts</a></li>
+          <li><a href="https://www.vedadhara.com/english-topics-mantra-shastra" target="_blank">vedadhara.com — Mantra Shastra reference</a></li>
+          <li><a href="https://www.wisdomlib.org/" target="_blank">wisdomlib.org — Encyclopedic Sanskrit resource</a></li>
+          <li><a href="https://veda.harekrsna.cz/encyclopedia/scriptures.htm" target="_blank">veda.harekrsna.cz — Vedic scriptures encyclopedia</a></li>
+          <li><a href="https://www.veducation.world/library" target="_blank">veducation.world — Vedic education library</a></li>
+          <li><a href="https://vedyog.net/" target="_blank">vedyog.net — Vedic yoga & philosophy</a></li>
+        </ul>
+
+        <div class="source-group-title" style="margin-top:2rem;">Shankaracharya & Advaita Sources</div>
+        <ul class="source-list">
+          <li><a href="https://hinduebooks.blogspot.com/2010/08/works-of-sri-sankaracharya-sanskrit-20.html" target="_blank">Works of Sri Shankaracharya — Sanskrit 20 volumes</a></li>
+          <li><a href="https://krishna2.com/2019-books-shankaracharya.html" target="_blank">krishna2.com — Shankaracharya complete works</a></li>
+          <li><a href="https://archive.org/details/CompleteWorksOfSriSankaracharyaIn20Volumes1910Edition" target="_blank">archive.org — 1910 Complete Works of Shankaracharya</a></li>
+          <li><a href="https://ramanisblog.in/2015/08/02/shankar-mutts-by-shankaracharya-four-vedas/" target="_blank">ramanisblog.in — Shankar Mutts by the Four Vedas</a></li>
+          <li><a href="https://openlibrary.org/subjects/advaita" target="_blank">openlibrary.org — Advaita subject collection</a></li>
+          <li><a href="https://hindumediawiki.com/story.php?id=821" target="_blank">hindumediawiki.com</a></li>
+        </ul>
+
+        <div class="source-group-title" style="margin-top:2rem;">Sacred Texts & Stotras</div>
+        <ul class="source-list">
+          <li><a href="https://shlokam.org/shloka/rudram-namakam.htm" target="_blank">shlokam.org — Rudram Namakam</a></li>
+          <li><a href="https://www.medhajournal.com/rudram-chamakam-an-original-explanation/" target="_blank">medhajournal.com — Rudram Chamakam explanation</a></li>
+          <li><a href="https://shlokam.org/shloka/lalitha-sahasranamam.htm" target="_blank">shlokam.org — Lalitha Sahasranamam</a></li>
+          <li><a href="http://isatsang.blogspot.com/2013/05/sri-lalitha-sahasranamam-with-meaning.html" target="_blank">isatsang.blogspot.com — Lalitha Sahasranamam with meaning</a></li>
+          <li><a href="https://www.sanskrit.nic.in/books_archive/024_Shri_Lalita_Sahasra_Name_of_Shri_Ramamurti.pdf" target="_blank">sanskrit.nic.in — Lalita Sahasra Nama (PDF)</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Khadgamala" target="_blank">wikipedia.org — Khadgamala Stotram</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="source-group-title">Purana & Tantra Sources</div>
+        <ul class="source-list">
+          <li><a href="https://www.kamakoti.org/kamakoti/details/naradapurana12.html" target="_blank">kamakoti.org — Narada Purana Ch. 12</a></li>
+          <li><a href="https://www.kamakoti.org/kamakoti/details/skandapurana49.html" target="_blank">kamakoti.org — Skanda Purana Ch. 49</a></li>
+          <li><a href="https://www.sujatanandy.com/the-nyasas-of-tantric-rituals/" target="_blank">sujatanandy.com — Nyasas of Tantric Rituals</a></li>
+          <li><a href="https://www.nathas.org/en/dictionary/matrika-nyasa/" target="_blank">nathas.org — Matrika Nyasa</a></li>
+          <li><a href="https://github.com/Ishanoshada/Soundarya-Lahari-Mantra-Finder" target="_blank">github.com — Soundarya Lahari Mantra Finder</a></li>
+          <li><a href="https://manblunder.com/" target="_blank">manblunder.com — Mantra & Tantra research</a></li>
+          <li><a href="https://parasakthifamily.org/" target="_blank">parasakthifamily.org — Parashakti studies</a></li>
+          <li><a href="https://www.opensadhaka.com/" target="_blank">opensadhaka.com — Open Sadhaka platform</a></li>
+          <li><a href="https://mahakatha.com/" target="_blank">mahakatha.com</a></li>
+        </ul>
+
+        <div class="source-group-title" style="margin-top:2rem;">Natya Shastra & Karana Sources</div>
+        <ul class="source-list">
+          <li><a href="https://www.exoticindiaart.com/article/the-108-poses-of-shiva-tandava-in-natya-shastra" target="_blank">exoticindiaart.com — 108 Poses of Shiva Tandava</a></li>
+          <li><a href="https://cdn.angkordatabase.asia/libs/docs/publications/dance-imagery-in-south-indian-temples-study-of-the-108-karana-sculptures/108-karanas.pdf" target="_blank">angkordatabase.asia — 108 Karana Sculptures (PDF)</a></li>
+          <li><a href="https://en-wikipedia--on--ipfs-org.ipns.dweb.link/wiki/List_of_mudras_%28dance%29" target="_blank">wikipedia (IPFS) — List of Mudras in Dance</a></li>
+        </ul>
+
+        <div class="source-group-title" style="margin-top:2rem;">Raga & Music Research</div>
+        <ul class="source-list">
+          <li><a href="https://melakarta.com" target="_blank">melakarta.com — Melakarta raga charts</a></li>
+          <li><a href="https://ragamath.com" target="_blank">ragamath.com — Computational Raga mathematics</a></li>
+          <li><a href="https://ragajunglism.org/ragas/masterlist" target="_blank">ragajunglism.org — Masterlist of 1000+ Ragas</a></li>
+          <li><a href="https://chromatone.center/theory/scales/raga" target="_blank">chromatone.center — Indian Raga scale theory</a></li>
+          <li><a href="https://web-harmonium.com/harmonium-notes" target="_blank">web-harmonium.com — Sargam harmonium guide</a></li>
+          <li>amitray.com — The 84 Ragas of Indian Classical Music</li>
+          <li>computationalmusic.com — Raga Classification System</li>
+        </ul>
+
+        <div class="source-group-title" style="margin-top:2rem;">Additional Research Platforms</div>
+        <ul class="source-list">
+          <li><a href="https://www.exoticindiaart.com" target="_blank">exoticindiaart.com — Sanskrit arts & texts</a></li>
+          <li><a href="https://vedyog.net/" target="_blank">vedyog.net</a></li>
+          <li><a href="https://docs.google.com/" target="_blank">docs.google.com — Research documentation</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CONTACT / ENQUIRY
+══════════════════════════════════════ -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Connect & Collaborate</div>
+    <h2 class="section-title">Get in <em>Touch</em></h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Begin a Research Dialogue</h3>
+        <p>Whether you are a student seeking guidance, a practitioner wanting deeper understanding, a researcher exploring collaboration, or a therapist seeking to integrate these frameworks into clinical practice — we welcome your enquiry.</p>
+        <p>Use the enquiry form to send your specific requirements. We will respond with tailored guidance for your area of interest.</p>
+        <div class="contact-detail">
+          <span class="icon">✉</span>
+          <a href="mailto:smith123846@gmail.com">smith123846@gmail.com</a>
+        </div>
+        <div class="contact-detail">
+          <span class="icon">☎</span>
+          <a href="tel:+919121379100">+91 91213 79100</a>
+        </div>
+        <div class="contact-detail">
+          <span class="icon">🌐</span>
+          <a href="https://www.culturalmusings.com" target="_blank">www.culturalmusings.com</a>
+        </div>
+
+        <div class="jotform-section">
+          <h4>Quick Access Forms</h4>
+          <p style="font-size:0.88rem;color:rgba(245,240,232,0.65);margin-bottom:1rem;">You can also reach us through our dedicated forms below, or leave a message via the chat assistant (bottom-right corner).</p>
+          <div class="jotform-btns">
+            <a class="btn-gold" href="https://form.jotform.com/261042208142039" target="_blank">Open Enquiry Form</a>
+            <a class="btn-outline" href="https://www.jotform.com/agent/019d8f3727af73cab8f1024b3df3ef1f84b6" target="_blank">Chat with Us</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Enquiry Form -->
+      <div>
+        <div style="font-family:'Cinzel',serif;font-size:0.72rem;letter-spacing:0.25rem;color:var(--gold);text-transform:uppercase;margin-bottom:1.2rem;border-bottom:1px solid var(--border);padding-bottom:0.7rem;">Direct Enquiry Form</div>
+        <form class="enquiry-form" id="enquiryForm" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" name="name" required placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" name="email" required placeholder="your@email.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" name="phone" placeholder="+91 00000 00000">
+            </div>
+            <div class="form-group">
+              <label>I am a...</label>
+              <select name="role">
+                <option value="">Select your profile</option>
+                <option>Student / Learner</option>
+                <option>Classical Dancer</option>
+                <option>Classical Musician</option>
+                <option>Yoga Practitioner</option>
+                <option>Researcher / Academic</option>
+                <option>Therapist / Healer</option>
+                <option>Cultural Enthusiast</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Area of Interest</label>
+            <select name="interest">
+              <option value="">Select domain of interest</option>
+              <option>Nada Brahman & Sound Science</option>
+              <option>108 Karanas Research</option>
+              <option>Raga Creation & Music Theory</option>
+              <option>Nada Chikitsa (Sound Therapy)</option>
+              <option>Natya Shastra & Classical Dance</option>
+              <option>Bio Resonance & Quantum Biology</option>
+              <option>Vedic Philosophy & Consciousness</option>
+              <option>Master Consciousness Protocol</option>
+              <option>Research Collaboration</option>
+              <option>General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Your Message / Requirements *</label>
+            <textarea name="message" required placeholder="Please describe your requirements, questions, or how you'd like to collaborate..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Enquiry →</button>
+          <div class="form-success" id="formSuccess">
+            ✦ Thank you — your enquiry has been received. We will respond to <span id="successEmail"></span> shortly.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand-name">Cultural Musings</div>
+        <p>Independent research archive bridging ancient Indian knowledge systems with modern neuroscience, bio-acoustics, quantum biology, and consciousness science. Est. 2010 — Naredla Rama Chandra.</p>
+        <a href="mailto:smith123846@gmail.com" style="color:var(--gold);font-size:0.82rem;text-decoration:none;">smith123846@gmail.com</a><br>
+        <a href="tel:+919121379100" style="color:rgba(245,240,232,0.55);font-size:0.82rem;text-decoration:none;">+91 91213 79100</a>
+      </div>
+      <div class="footer-col">
+        <h6>Core Domains</h6>
+        <ul>
+          <li><a href="https://natyashastra.cultualmusings.com" target="_blank">Natya Shastra</a></li>
+          <li><a href="https://nadabrahman.culturalmusings.com" target="_blank">Nada Brahman</a></li>
+          <li><a href="https://nada-chikitsa.culturalmusings.com" target="_blank">Nada Chikitsa</a></li>
+          <li><a href="https://bioresonancemusings.culturalmusings.com" target="_blank">Bio Resonance</a></li>
+          <li><a href="https://spandanashodha.culturalmusings.com" target="_blank">Spandana Shodha</a></li>
+          <li><a href="https://spiritualphilosophical.culturalmusings.com" target="_blank">Spiritual Philosophical</a></li>
+          <li><a href="https://masterconsciousprotocol.culturalmusings.com" target="_blank">Master Consciousness Protocol</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h6>108 Karanas</h6>
+        <ul>
+          <li><a href="https://karanasrootmap.culturalmusings.com" target="_blank">Root Map</a></li>
+          <li><a href="https://unifiedtheory.culturalmusings.com" target="_blank">Unified Theory</a></li>
+          <li><a href="https://vedicmathematicsgeometry.culturalmusings.com" target="_blank">Vedic Mathematics</a></li>
+          <li><a href="https://natyashastraclassica-ldance.culturalmusings.com" target="_blank">Classical Dance</a></li>
+          <li><a href="https://karanassacredsynthesis.culturalmusings.com" target="_blank">Sacred Synthesis</a></li>
+          <li><a href="https://completecelestialsynthesis.culturalmusings.com" target="_blank">Celestial Synthesis</a></li>
+          <li><a href="https://constillations.cultualmusings.com" target="_blank">Constellations</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h6>Connect</h6>
+        <ul>
+          <li><a href="#contact">Enquire / Collaborate</a></li>
+          <li><a href="https://form.jotform.com/261042208142039" target="_blank">Enquiry Form</a></li>
+          <li><a href="https://www.jotform.com/agent/019d8f3727af73cab8f1024b3df3ef1f84b6" target="_blank">Chat Agent</a></li>
+          <li><a href="#audience">Find Your Path</a></li>
+          <li><a href="#roadmap">All Domains</a></li>
+          <li><a href="#sources">Bibliography</a></li>
+          <li><a href="#raga">Raga Science</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Cultural Musings · Naredla Rama Chandra · All Rights Reserved</span>
+      <span style="color:var(--gold);font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.2rem;">AESTHETICS OF SOCIETY</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════
+     CHATBOT FAB
+══════════════════════════════════════ -->
+<div id="chatbot-fab">
+  <div class="chatbot-tooltip">Leave us a message</div>
+  <div class="chatbot-bubble" onclick="toggleChat()" title="Chat with us">💬</div>
+</div>
+
+<div class="chatbot-panel" id="chatPanel">
+  <div class="chatbot-header">
+    <h5>Cultural Musings — Leave a Message</h5>
+    <button class="chatbot-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chatbot-body">
+    <div class="chatbot-msg">
+      Welcome! Please leave your message below with your name, email, and requirements — we will get back to you as soon as possible. You can also call us at <strong>+91 91213 79100</strong> or email <strong>smith123846@gmail.com</strong>.
+    </div>
+    <iframe
+      class="chatbot-iframe"
+      src="https://www.jotform.com/agent/019d8f3727af73cab8f1024b3df3ef1f84b6"
+      title="Cultural Musings Chat Agent"
+      loading="lazy"
+      allow="microphone">
+    </iframe>
+  </div>
+</div>
+
+<script>
+// Tab system
+function showTab(id) {
+  document.querySelectorAll('.aud-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.aud-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// Chatbot toggle
+function toggleChat() {
+  const panel = document.getElementById('chatPanel');
+  panel.classList.toggle('open');
+}
+
+// Form submission
+function handleSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  const data = new FormData(form);
+  const email = data.get('email');
+  const name = data.get('name');
+  const role = data.get('role') || 'Visitor';
+  const interest = data.get('interest') || 'General';
+  const message = data.get('message');
+  const phone = data.get('phone') || 'Not provided';
+
+  // Build mailto link as fallback delivery
+  const subject = encodeURIComponent(`Cultural Musings Enquiry — ${name} [${interest}]`);
+  const body = encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nRole: ${role}\nInterest: ${interest}\n\nMessage:\n${message}`
+  );
+  const mailtoLink = `mailto:smith123846@gmail.com?subject=${subject}&body=${body}`;
+
+  // Open mailto in background (triggers email client)
+  const a = document.createElement('a');
+  a.href = mailtoLink;
+  a.click();
+
+  // Show success
+  document.getElementById('successEmail').textContent = email;
+  document.getElementById('formSuccess').style.display = 'block';
+  form.reset();
+
+  setTimeout(() => {
+    document.getElementById('formSuccess').style.display = 'none';
+  }, 8000);
+}
+
+// Scroll-triggered fade-in for cards
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.domain-card, .raga-card, .stat-box').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease, border-color 0.3s, background 0.3s';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
